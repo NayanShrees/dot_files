@@ -15,7 +15,7 @@
         text = "ebdbb2ff";
         message = "ebdbb2ff";
         prompt = "a89984ff";
-        placehokder = "928374ff";
+        placeholder = "928374ff";
         input = "fbf1c7ff";
         match = "fadb2fff";
         selection = "504945ff";

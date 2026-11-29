@@ -53,10 +53,10 @@
         };
 
         "hyprland/window" = {
-          format = "{}";
+          format = "{class}";
           rewrite = {
-            "(.*)firefox" = " Firefox";
-            "(.*)alacritty" = " Terminal";
+            "firefox" = " Firefox";
+            "Alacritty" = " Terminal";
           };
         };
 
@@ -78,6 +78,10 @@
 
         "memory" = {
           format = " {}%";
+          states = {
+            warning = 70;
+            critical = 90;
+          };
         };
 
         "network" = {
@@ -102,6 +106,10 @@
             ""
             ""
           ];
+          states = {
+            warning = 20;
+            critical = 10;
+          };
         };
       };
     };

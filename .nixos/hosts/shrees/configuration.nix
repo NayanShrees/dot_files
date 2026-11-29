@@ -16,6 +16,7 @@
       systemd-boot = {
         enable = true;
         editor = false;
+        configurationLimit = 10;
       };
       efi.canTouchEfiVariables = true;
     };
@@ -24,82 +25,92 @@
     initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "password-echo=no" ];
   };
 
-  networking.hostName = "shrees";
-  networking.networkmanager.enable = true;
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 14d";
+  };
+
+  networking = {
+    hostName = "shrees";
+    networkmanager.enable = true;
+  };
 
   time.timeZone = "Europe/London";
 
-  i18n.defaultLocale = "en_GB.UTF-8";
-  i18n.extraLocales = [
-    "en_US.UTF-8/UTF-8"
-  ];
+  i18n = {
+    defaultLocale = "en_GB.UTF-8";
+    extraLocales = [
+      "en_US.UTF-8/UTF-8"
+    ];
+  };
 
   console = {
     keyMap = "uk";
   };
 
-  systemd.sleep.settings.Sleep = {
-    AllowSuspend = "yes";
-  };
+  systemd.sleep.settings.Sleep.AllowSuspend = "yes";
 
-  security.sudo.enable = false;
-  security.doas.enable = true;
-
-  security.doas.extraRules = [
-    {
-      users = [ "nayan" ];
-      keepEnv = true;
-      persist = true;
-    }
-  ];
-
-  services.pipewire = {
-    enable = true;
-  };
-
-  services.libinput.enable = true;
-  services.pcscd.enable = true;
-  services.resolved.enable = true;
-  services.openssh = {
-    enable = true;
-    settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
+  security = {
+    sudo.enable = false;
+    doas = {
+      enable = true;
+      extraRules = [
+        {
+          users = [ "nayan" ];
+          keepEnv = true;
+          persist = true;
+        }
+      ];
     };
+    pam.services.hyprlock = { };
   };
 
-  services.udev.packages = [ pkgs.trezor-udev-rules ];
+  services = {
+    pipewire.enable = true;
 
-  security.pam.services.hyprlock = { };
+    libinput.enable = true;
+    pcscd.enable = true;
+    resolved.enable = true;
+    openssh = {
+      enable = true;
+      settings = {
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+      };
+    };
+    udev.packages = [ pkgs.trezor-udev-rules ];
 
-  # services.displayManager.gdm.enable = true;
-  # services.desktopManager.gnome.enable = true;
+    xserver.xkb = {
+      layout = "gb";
+      variant = "";
+      options = "";
+    };
 
-  # services.gnome.core-apps.enable = false;
-  # services.gnome.core-developer-tools.enable = false;
-  # services.gnome.games.enable = false;
+    # displayManager.gdm.enable = true;
+    # desktopManager.gnome.enable = true;
+
+    # gnome.core-apps.enable = false;
+    # gnome.core-developer-tools.enable = false;
+    # gnome.games.enable = false;
+  };
+
   # environment.gnome.excludePackages = with pkgs; [
   # gnome-tour
   # gnome-user-docs
   # ];
 
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = false;
-    withUWSM = false;
+  programs = {
+    hyprland = {
+      enable = true;
+      xwayland.enable = false;
+      withUWSM = false;
+    };
+    dconf.enable = true;
+    firefox.enable = false;
+    fish.enable = true;
+    bash.enable = false;
+    nano.enable = false;
   };
-
-  services.xserver.xkb = {
-    layout = "gb";
-    variant = "";
-    options = "";
-  };
-
-  programs.dconf.enable = true;
-  programs.firefox.enable = false;
-  programs.fish.enable = true;
-  programs.bash.enable = false;
-  programs.nano.enable = false;
 
   documentation.nixos.enable = false;
 
@@ -143,10 +154,13 @@
   #   enableSSHSupport = true;
   # };
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix = {
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    optimise.automatic = true;
+  };
 
   nixpkgs.config.allowUnfree = true;
 

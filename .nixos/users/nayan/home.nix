@@ -12,21 +12,20 @@
   # };
 
   home.packages = [
-    pkgs.bat
     pkgs.brightnessctl
-    pkgs.btop
     pkgs.clang-tools
     pkgs.cmake
     pkgs.cmake-language-server
     # pkgs.dconf2nix
     pkgs.devenv
     pkgs.evince
-    pkgs.fastfetch
+    # pkgs.fastfetch
     # pkgs.feh
     pkgs.firefox
     # pkgs.gnome-tweaks
     pkgs.gnumake
     pkgs.harper
+    pkgs.imv
     pkgs.keepassxc
     pkgs.lld
     pkgs.lldb
@@ -49,7 +48,10 @@
 
   imports = [
     ../../modules/programs/alacritty.nix
-    ../../modules/programs/direnv.nix
+    ../../modules/programs/bat.nix
+    ../../modules/programs/btop.nix
+    # ../../modules/programs/direnv.nix
+    ../../modules/programs/fastfetch.nix
     ../../modules/programs/fish.nix
     ../../modules/programs/fuzzel.nix
     ../../modules/programs/git.nix
@@ -62,6 +64,7 @@
     ../../modules/programs/waybar.nix
     # ../../modules/programs/wofi.nix
     ../../modules/programs/xdg.nix
+    ../../modules/services/awww.nix
     ../../modules/services/mako.nix
   ];
 

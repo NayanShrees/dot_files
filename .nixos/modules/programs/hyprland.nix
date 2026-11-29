@@ -9,7 +9,7 @@ let
   dsp = {
     close = lua "hl.dsp.window.close()";
     exec = cmd: lua ''hl.dsp.exec_cmd("${cmd}")'';
-    exit = lua "hl.dsp.exit()";
+    exit = lua ''hl.dsp.exec_cmd("${lib.getExe pkgs.hyprshutdown}")'';
     float = lua ''hl.dsp.window.float({ action = "toggle" })'';
     focus = dir: lua ''hl.dsp.focus({ direction = "${dir}" })'';
     fullscreen = lua "hl.dsp.window.fullscreen()";
@@ -66,7 +66,7 @@ in
         (bind "CTRL + ALT + T" (dsp.exec "alacritty"))
         (bind "SUPER + SPACE" (dsp.exec "fuzzel"))
         (bind "SUPER + Q" dsp.close)
-        (bind "SUPER + SHIFT + Q" (dsp.exec (lib.getExe pkgs.hyprshutdown)))
+        (bind "SUPER + SHIFT + Q" (dsp.exit))
         (bind "SUPER + SHIFT + R" (dsp.exec "hyprctl reload"))
         (bind "SUPER + L" (dsp.exec "hyprlock"))
 
@@ -96,18 +96,6 @@ in
         (bind "XF86MonBrightnessDown" (dsp.exec "brightnessctl s 5%-"))
         (bind "XF86MonBrightnessUp" (dsp.exec "brightnessctl s +5%"))
       ];
-
-      # on = {
-      #   _args = [
-      #     "hyprland.start"
-      #     (lua ''
-      #       function()
-      #         hl.exec_cmd("awww-daemon")
-      #         hl.exec_cmd("awww img ../../wallpapers/1783628494057930.jpg")
-      #       end
-      #     '')
-      #   ];
-      # };
     };
   };
 
