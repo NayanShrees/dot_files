@@ -6,6 +6,8 @@
 {
   imports = [
     ./hardware-configuration.nix
+    # ./../../modules/services/lemurs.nix
+    ./../../modules/services/ly.nix
   ];
 
   boot = {
@@ -33,6 +35,10 @@
     keyMap = "uk";
   };
 
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = "yes";
+  };
+
   security.sudo.enable = false;
   security.doas.enable = true;
 
@@ -51,17 +57,24 @@
   services.libinput.enable = true;
   services.openssh.enable = true;
   services.pcscd.enable = true;
+  services.resolved.enable = true;
 
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  # services.displayManager.gdm.enable = true;
+  # services.desktopManager.gnome.enable = true;
 
-  services.gnome.core-apps.enable = false;
-  services.gnome.core-developer-tools.enable = false;
-  services.gnome.games.enable = false;
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour
-    gnome-user-docs
-  ];
+  # services.gnome.core-apps.enable = false;
+  # services.gnome.core-developer-tools.enable = false;
+  # services.gnome.games.enable = false;
+  # environment.gnome.excludePackages = with pkgs; [
+  # gnome-tour
+  # gnome-user-docs
+  # ];
+
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = false;
+    withUWSM = false;
+  };
 
   services.xserver.xkb = {
     layout = "gb";
@@ -81,7 +94,10 @@
     isNormalUser = true;
     shell = pkgs.fish;
     description = "Nayan Shrees";
-    extraGroups = [ "networkmanager" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [
+      "networkmanager"
+      "seat"
+    ];
   };
 
   environment.systemPackages = [
