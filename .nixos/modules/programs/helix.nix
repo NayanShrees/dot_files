@@ -110,9 +110,6 @@
             "rust-analyzer"
             "harper-ls"
           ];
-          formatter = {
-            command = "rustfmt";
-          };
           auto-format = true;
         }
 

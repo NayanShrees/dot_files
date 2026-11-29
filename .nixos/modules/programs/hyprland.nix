@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   ...
 }:
 let
@@ -25,27 +26,13 @@ let
       dispatcher
     ];
   };
-
-  workspaceBinds = lib.concatMap (
-    i:
-    let
-      key = toString (lib.mod i 10);
-    in
-    [
-      (bind "SUPER + ${key}" (dsp.focusWorkspace i))
-      (bind "SUPER + SHIFT + ${key}" (dsp.moveToWorkspace i))
-    ]
-  ) (lib.range 1 10);
 in
 {
-
   wayland.windowManager.hyprland = {
     enable = true;
-    xwayland.enable = false;
-    systemd = {
-      enable = false;
-      variables = [ "--all" ];
-    };
+    package = null;
+    portalPackage = null;
+    systemd.enable = true;
     configType = "lua";
     settings = {
       config = {
@@ -79,7 +66,8 @@ in
         (bind "CTRL + ALT + T" (dsp.exec "alacritty"))
         (bind "SUPER + SPACE" (dsp.exec "wofi --show drun"))
         (bind "SUPER + Q" dsp.close)
-        (bind "SUPER + SHIFT + Q" dsp.exit)
+        (bind "SUPER + SHIFT + Q" (dsp.exec (lib.getExe pkgs.hyprshutdown)))
+        (bind "SUPER + SHIFT + R" (dsp.exec "hyprctl reload"))
         (bind "SUPER + L" (dsp.exec "hyprlock"))
 
         (bind "SUPER + SHIFT + F" dsp.float)
@@ -97,13 +85,17 @@ in
         (bind "SUPER + SHIFT + up" (dsp.swap "up"))
         (bind "SUPER + SHIFT + down" (dsp.swap "down"))
 
+        (bind "SUPER + CTRL + left" (dsp.focusWorkspace "r-1"))
+        (bind "SUPER + CTRL + right" (dsp.focusWorkspace "r+1"))
+        (bind "SUPER + CTRL + SHIFT + left" (dsp.moveToWorkspace "r-1"))
+        (bind "SUPER + CTRL + SHIFT + right" (dsp.moveToWorkspace "r+1"))
+
         (bind "XF86AudioMute" (dsp.exec "wpctl set-mute @DEFAULT_SINK@ toggle"))
         (bind "XF86AudioLowerVolume" (dsp.exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
         (bind "XF86AudioRaiseVolume" (dsp.exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1.0"))
-        (bind "XF86MonBrightnessDown" (dsp.exec "brightnessctl s 10%-"))
-        (bind "XF86MonBrightnessUp" (dsp.exec "brightnessctl s +10%"))
-      ]
-      ++ workspaceBinds;
+        (bind "XF86MonBrightnessDown" (dsp.exec "brightnessctl s 5%-"))
+        (bind "XF86MonBrightnessUp" (dsp.exec "brightnessctl s +5%"))
+      ];
 
       # on = {
       #   _args = [
@@ -116,6 +108,14 @@ in
       #     '')
       #   ];
       # };
+    };
+  };
+
+  services.hypridle = {
+    enable = true;
+    settings.general = {
+      lock_cmd = "pidof hyprlock || hyprlock";
+      before_sleep_cmd = "loginctl lock-session";
     };
   };
 }

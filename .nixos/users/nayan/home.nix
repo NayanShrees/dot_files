@@ -1,6 +1,5 @@
 {
   pkgs,
-  config,
   ...
 }:
 
@@ -8,9 +7,9 @@
   home.username = "nayan";
   home.homeDirectory = "/home/nayan";
 
-  home.sessionVariables = {
-    XDG_DATA_HOME = "${config.home.homeDirectory}/.local/share";
-  };
+  # home.sessionVariables = {
+  # XDG_DATA_HOME = "${config.home.homeDirectory}/.local/share";
+  # };
 
   home.packages = [
     pkgs.bat
@@ -56,6 +55,7 @@
     ../../modules/programs/gnome.nix
     ../../modules/programs/helix.nix
     ../../modules/programs/hyprland.nix
+    ../../modules/programs/hyprlock.nix
     # ../../modules/programs/jujutsu.nix
     ../../modules/programs/tmux.nix
     ../../modules/programs/wofi.nix

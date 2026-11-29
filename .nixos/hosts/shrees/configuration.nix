@@ -6,8 +6,9 @@
 {
   imports = [
     ./hardware-configuration.nix
-    # ./../../modules/services/lemurs.nix
     ./../../modules/services/ly.nix
+    ./../../modules/services/thermald.nix
+    ./../../modules/services/tlp.nix
   ];
 
   boot = {
@@ -19,6 +20,8 @@
       efi.canTouchEfiVariables = true;
     };
     kernelPackages = pkgs.linuxPackages_latest;
+    kernelParams = [ "quiet" ];
+    initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "password-echo=no" ];
   };
 
   networking.hostName = "shrees";
@@ -55,9 +58,17 @@
   };
 
   services.libinput.enable = true;
-  services.openssh.enable = true;
   services.pcscd.enable = true;
   services.resolved.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
+
+  services.udev.packages = [ pkgs.trezor-udev-rules ];
 
   # services.displayManager.gdm.enable = true;
   # services.desktopManager.gnome.enable = true;
@@ -74,6 +85,11 @@
     enable = true;
     xwayland.enable = false;
     withUWSM = false;
+    package = pkgs.hyprland.overrideAttrs (old: {
+      passthru = old.passthru // {
+        providedSessions = [ "hyprland" ];
+      };
+    });
   };
 
   services.xserver.xkb = {
@@ -96,7 +112,6 @@
     description = "Nayan Shrees";
     extraGroups = [
       "networkmanager"
-      "seat"
     ];
   };
 
@@ -104,7 +119,6 @@
     pkgs.clang
     pkgs.gcc
     pkgs.git
-    # pkgs.home-manager
     pkgs.helix
     pkgs.rustup
     pkgs.tmux

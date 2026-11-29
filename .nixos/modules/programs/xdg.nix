@@ -4,6 +4,7 @@
   xdg = {
     enable = true;
     userDirs = {
+      enable = true;
       createDirectories = true;
       desktop = "${config.home.homeDirectory}/Desktop";
       documents = "${config.home.homeDirectory}/Documents";
@@ -24,11 +25,15 @@
 
       btop = {
         name = "btop";
+        exec = "btop";
+        terminal = true;
         noDisplay = true;
       };
 
       Helix = {
         name = "Helix";
+        exec = "hx %F";
+        terminal = true;
         noDisplay = true;
       };
     };

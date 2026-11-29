@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  services.displayManager.lemurs = {
+  services.thermald = {
     enable = true;
   };
 }
