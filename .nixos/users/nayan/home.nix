@@ -22,9 +22,9 @@
     pkgs.devenv
     pkgs.evince
     pkgs.fastfetch
-    pkgs.feh
+    # pkgs.feh
     pkgs.firefox
-    pkgs.gnome-tweaks
+    # pkgs.gnome-tweaks
     pkgs.gnumake
     pkgs.harper
     pkgs.keepassxc
@@ -34,7 +34,7 @@
     pkgs.ninja
     pkgs.nixd
     pkgs.nixfmt
-    # pkgs.numix-icon-theme-circle
+    pkgs.numix-icon-theme-circle
     pkgs.openjdk
     pkgs.prettier
     pkgs.ripgrep
@@ -51,6 +51,7 @@
     ../../modules/programs/alacritty.nix
     ../../modules/programs/direnv.nix
     ../../modules/programs/fish.nix
+    ../../modules/programs/fuzzel.nix
     ../../modules/programs/git.nix
     ../../modules/programs/gnome.nix
     ../../modules/programs/helix.nix
@@ -58,7 +59,8 @@
     ../../modules/programs/hyprlock.nix
     # ../../modules/programs/jujutsu.nix
     ../../modules/programs/tmux.nix
-    ../../modules/programs/wofi.nix
+    ../../modules/programs/waybar.nix
+    # ../../modules/programs/wofi.nix
     ../../modules/programs/xdg.nix
   ];
 

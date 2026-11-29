@@ -70,6 +70,8 @@
 
   services.udev.packages = [ pkgs.trezor-udev-rules ];
 
+  security.pam.services.hyprlock = { };
+
   # services.displayManager.gdm.enable = true;
   # services.desktopManager.gnome.enable = true;
 
@@ -85,11 +87,6 @@
     enable = true;
     xwayland.enable = false;
     withUWSM = false;
-    package = pkgs.hyprland.overrideAttrs (old: {
-      passthru = old.passthru // {
-        providedSessions = [ "hyprland" ];
-      };
-    });
   };
 
   services.xserver.xkb = {

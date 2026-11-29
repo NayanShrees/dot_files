@@ -64,7 +64,7 @@ in
 
       bind = [
         (bind "CTRL + ALT + T" (dsp.exec "alacritty"))
-        (bind "SUPER + SPACE" (dsp.exec "wofi --show drun"))
+        (bind "SUPER + SPACE" (dsp.exec "fuzzel"))
         (bind "SUPER + Q" dsp.close)
         (bind "SUPER + SHIFT + Q" (dsp.exec (lib.getExe pkgs.hyprshutdown)))
         (bind "SUPER + SHIFT + R" (dsp.exec "hyprctl reload"))

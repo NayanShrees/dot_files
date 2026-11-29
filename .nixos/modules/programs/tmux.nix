@@ -6,7 +6,7 @@
     mouse = true;
     baseIndex = 1;
     keyMode = "vi";
-    terminal = "tmux-256colour";
+    terminal = "tmux-256color";
     extraConfig = ''
       set -as terminal-features ",alacritty*:RGB"
       setw -g pane-base-index 1
