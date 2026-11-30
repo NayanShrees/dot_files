@@ -100,10 +100,15 @@
   # ];
 
   programs = {
-    hyprland = {
+    # hyprland = {
+    #   enable = true;
+    #   xwayland.enable = false;
+    #   withUWSM = false;
+    # };
+    sway = {
       enable = true;
       xwayland.enable = false;
-      withUWSM = false;
+      extraPackages = [ ];
     };
     dconf.enable = true;
     firefox.enable = false;

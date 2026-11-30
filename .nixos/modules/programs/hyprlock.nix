@@ -1,6 +1,11 @@
-{ ... }:
+{ lib, pkgs, ... }:
 let
   font = "Monospace";
+  black = "rgb(000000)";
+  white = "rgb(ffffff)";
+  yellow = "rgb(aa5500)";
+  green = "rgb(00aa00)";
+  red = "rgb(ff5555)";
 in
 {
   programs.hyprlock = {
@@ -24,8 +29,7 @@ in
       background = [
         {
           monitor = "";
-          path = "screenshot";
-          blur_passes = 3;
+          color = black;
         }
       ];
 
@@ -33,32 +37,18 @@ in
         {
           monitor = "";
           size = "20%, 5%";
-          outline_thickness = 3;
-          inner_color = "rgba(0, 0, 0, 0.0)"; # no fill
-
-          outer_color = "rgba(33ccffee) rgba(00ff99ee) 45deg";
-          check_color = "rgba(00ff99ee) rgba(ff6633ee) 120deg";
-          fail_color = "rgba(ff6633ee) rgba(ff0066ee) 40deg";
-
-          font_color = "rgb(143, 143, 143)";
-          fade_on_empty = false;
-          rounding = 15;
-
+          outline_thickness = 2;
+          rounding = 0;
+          inner_color = black;
+          outer_color = yellow;
+          check_color = green;
+          fail_color = red;
+          font_color = white;
           font_family = font;
-          placeholder_text = "Password";
+          fade_on_empty = false;
+          placeholder_text = "password";
           fail_text = "$PAMFAIL";
-
-          # Uncomment if you wish to display a message during authentication
-          # check_text = "Authenticating...";
-
-          # Uncomment to use a letter instead of a dot to indicate the typed password
-          # dots_text_format = "*";
-          # dots_size = 0.4;
-          dots_spacing = 0.3;
-
-          # Uncomment to use an input indicator that does not show the password length
-          # hide_input = true;
-
+          dots_text_format = "*";
           position = "0, -20";
           halign = "center";
           valign = "center";
@@ -66,25 +56,23 @@ in
       ];
 
       label = [
-        # TIME
         {
           monitor = "";
           text = "$TIME";
+          color = white;
           font_size = 90;
           font_family = font;
-
-          position = "-30, 0";
-          halign = "right";
-          valign = "top";
+          position = "0, 120";
+          halign = "center";
+          valign = "center";
         }
-        # DATE
         {
           monitor = "";
-          text = "cmd[update:60000] date +\"%A, %d %B %Y\""; # update every 60 seconds
-          font_size = 25;
+          text = ''cmd[update:1000] ${lib.getExe' pkgs.coreutils "date"} +"%A %-d %B %Y - %H:%M:%S"'';
+          color = white;
+          font_size = 14;
           font_family = font;
-
-          position = "-30, -150";
+          position = "-10, -10";
           halign = "right";
           valign = "top";
         }

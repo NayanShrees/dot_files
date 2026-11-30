@@ -11,19 +11,25 @@
         height = 30;
 
         modules-left = [
-          "hyprland/workspaces"
+          # "hyprland/workspaces"
+          "sway/workspaces"
         ];
         modules-center = [ "clock" ];
         modules-right = [
-          "hyprland/window"
+          # "hyprland/window"
+          "sway/window"
           "wireplumber"
+          "backlight"
           "cpu"
           "memory"
           "network"
           "battery"
         ];
 
-        "hyprland/workspaces" = {
+        # "hyprland/workspaces" = {
+        #   format = "{icon}";
+        # };
+        "sway/workspaces" = {
           format = "{icon}";
         };
 
@@ -52,8 +58,15 @@
           };
         };
 
-        "hyprland/window" = {
-          format = "{class}";
+        # "hyprland/window" = {
+        #   format = "{class}";
+        #   rewrite = {
+        #     "firefox" = " Firefox";
+        #     "Alacritty" = " Terminal";
+        #   };
+        # };
+        "sway/window" = {
+          format = "{app_id}";
           rewrite = {
             "firefox" = " Firefox";
             "Alacritty" = " Terminal";
@@ -70,6 +83,15 @@
           ];
           on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
           scroll-step = 5;
+        };
+
+        "backlight" = {
+          format = "{icon} {percent}%";
+          format-icons = [
+            "󰃞"
+            "󰃟"
+            "󰃠"
+          ];
         };
 
         "cpu" = {

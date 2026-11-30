@@ -79,6 +79,7 @@
 * {
 	min-height: 0;
 	border: none;
+	border-radius: 0;
 	margin: 0;
 	padding: 0;
 }
@@ -94,7 +95,7 @@ window#waybar {
 */
 window#waybar>box {
 	background: @main-bg;
-	margin: 2px;
+	/* margin: 2px; */
 }
 
 /* ─────────────────────────────────────────────────────────────┤ tooltips ├───
@@ -102,7 +103,7 @@ window#waybar>box {
 tooltip {
 	background: @main-bg;
 	border: 1.5px solid @main-br;
-	border-radius: 8px;
+	/* border-radius: 8px; */
 }
 
 tooltip label {
@@ -176,14 +177,17 @@ tooltip label {
 
 #workspaces {
 	background: @workspaces;
+	padding: 0;
 }
 
 #workspaces button {
 	color: @module-fg;
-	border-radius: 8px;
+	background: transparent;
+	/* border-radius: 8px; */
 	box-shadow: none;
-	margin: 2px 0;
-	padding: 0 2px;
+	/* margin: 2px 0; */
+	/* padding: 0 2px; */
+	padding: 0 6px;
 	transition: none;
 }
 
@@ -193,12 +197,13 @@ tooltip label {
 	text-shadow: none;
 }
 
-#workspaces button.active {
+/* #workspaces button.active { */
+#workspaces button.focused {
 	color: @active-fg;
 	background: @active-bg;
-	text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
-	box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.4);
-	margin: 2px;
+	/* text-shadow: 0 0 2px rgba(0, 0, 0, 0.6); */
+	/* box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.4); */
+	/* margin: 2px; */
 	padding: 0 6px;
 }
 
@@ -443,7 +448,7 @@ tooltip label {
 	background: @power;
 	text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
 	box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.6);
-	border-radius: 10px;
+	/* border-radius: 10px; */
 	margin: 2px 4px 2px 0;
 	padding: 0 6px 0 9px;
 }
@@ -470,7 +475,7 @@ tooltip label {
 	font-family: "Comic Code Ligatures";
 	font-size: 12px;
 	font-weight: bold;
-	border-radius: 8px;
+	/* border-radius: 8px; */
 }
 
 tooltip label,
@@ -523,18 +528,20 @@ tooltip label,
 /* ───────────────────────────────────────────────────────────┤ workspaces ├───
 */
 #workspaces button {
-	border-radius: 8px;
-	padding: 0 2px;
+	/* border-radius: 8px; */
+	/* padding: 0 2px; */
+	padding: 0 6px;
 }
 
-#workspaces button.active {
+/* #workspaces button.active { */
+#workspaces button.focused {
 	padding: 0 6px;
 }
 
 /* ─────────────────────────────────────────────────────────┤ power button ├───
 */
 #custom-power {
-	border-radius: 10px;
+	/* border-radius: 10px; */
 	padding: 0 6px 0 9px;
 }
 
