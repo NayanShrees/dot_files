@@ -29,7 +29,6 @@
     pkgs.keepassxc
     pkgs.lld
     pkgs.lldb
-    pkgs.mpv
     # pkgs.nautilus
     pkgs.ninja
     pkgs.nixd
@@ -61,6 +60,7 @@
     # ../../modules/programs/hyprland.nix
     ../../modules/programs/hyprlock.nix
     # ../../modules/programs/jujutsu.nix
+    ../../modules/programs/mpv.nix
     ../../modules/programs/nnn.nix
     ../../modules/programs/sway.nix
     ../../modules/programs/tmux.nix

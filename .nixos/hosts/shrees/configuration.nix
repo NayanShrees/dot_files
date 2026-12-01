@@ -32,6 +32,7 @@
 
   networking = {
     hostName = "shrees";
+    modemmanager.enable = false;
     networkmanager.enable = true;
   };
 
@@ -150,6 +151,8 @@
       pkgs.nerd-fonts.fira-code
     ];
   };
+
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
