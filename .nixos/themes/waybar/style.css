@@ -20,7 +20,6 @@
 @define-color bright_yellow #fabd2f;
 @define-color blue #458588;
 @define-color bright_blue #83a598;
-@define-color faded_blue #076678;
 @define-color purple #b16286;
 @define-color bright_purple #d3869b;
 @define-color aqua #689d6a;
@@ -35,8 +34,8 @@
 @define-color main-bg @bg0_h;
 @define-color main-br @fg0;
 
-@define-color active-fg @fg0;
-@define-color active-bg @faded_blue;
+@define-color active-fg @bg0_h;
+@define-color active-bg @yellow;
 
 @define-color hover-fg alpha(@fg0, 0.75);
 @define-color hover-bg @bg2;

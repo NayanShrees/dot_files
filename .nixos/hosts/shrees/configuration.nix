@@ -28,13 +28,21 @@
       "udev.log_level=3"
       "rd.udev.log_level=3"
     ];
+    kernel.sysctl = {
+      "kernel.dmesg_restrict" = 1;
+      "kernel.kptr_restrict" = 2;
+    };
     initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "password-echo=no" ];
   };
 
   networking = {
     hostName = "shrees";
     modemmanager.enable = false;
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      wifi.macAddress = "stable-ssid";
+    };
+    nftables.enable = true;
   };
 
   time.timeZone = "Europe/London";
@@ -65,6 +73,7 @@
       ];
     };
     pam.services.hyprlock = { };
+    protectKernelImage = true;
     rtkit.enable = true;
   };
 
@@ -74,12 +83,20 @@
     hardware.bolt.enable = true;
     libinput.enable = true;
     pcscd.enable = true;
-    resolved.enable = true;
+    resolved = {
+      enable = true;
+      settings.Resolve = {
+        DNSOverTLS = "opportunistic";
+        LLMNR = false;
+      };
+    };
     openssh = {
       enable = true;
       settings = {
-        PasswordAuthentication = false;
+        AllowUsers = [ "nayan" ];
         KbdInteractiveAuthentication = false;
+        PasswordAuthentication = false;
+        PermitRootLogin = "no";
       };
     };
     udev.packages = [ pkgs.trezor-udev-rules ];
@@ -162,7 +179,10 @@
   };
 
   hardware = {
-    bluetooth.enable = true;
+    bluetooth = {
+      enable = true;
+      powerOnBoot = false;
+    };
     graphics.extraPackages = [ pkgs.intel-media-driver ];
   };
 
@@ -175,10 +195,13 @@
   # };
 
   nix = {
-    settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
+    settings = {
+      allowed-users = [ "nayan" ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+    };
     optimise.automatic = true;
     gc = {
       automatic = true;

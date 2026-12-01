@@ -13,8 +13,7 @@ let
   fg0 = "#fbf1c7";
   fg4 = "#a89984";
   red = "#cc241d";
-  blue = "#458588";
-  bright_blue = "#83a598";
+  faded_blue = "#076678";
 
   client = background: text: {
     border = background;
@@ -51,7 +50,7 @@ let
     mkdir -p "$dir"
     case $1 in
       area)
-        geometry=$(${lib.getExe pkgs.slurp} -b 1d202180 -c 458588ff -w 2) || exit
+        geometry=$(${lib.getExe pkgs.slurp} -b 1d202180 -c 076678ff -w 2) || exit
         ${lib.getExe pkgs.grim} -g "$geometry" "$file"
         ;;
       screen)
@@ -89,7 +88,7 @@ in
 
       colors = {
         background = bg0_h;
-        focused = client blue fg0 // { indicator = bright_blue; };
+        focused = client faded_blue fg0;
         focusedInactive = client bg1 fg0;
         unfocused = client bg0 fg4;
         urgent = client red fg0;
