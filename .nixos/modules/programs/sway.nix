@@ -13,8 +13,8 @@ let
   fg0 = "#fbf1c7";
   fg4 = "#a89984";
   red = "#cc241d";
-  yellow = "#d79921";
-  orange = "#fe8019";
+  blue = "#458588";
+  bright_blue = "#83a598";
 
   client = background: text: {
     border = background;
@@ -43,6 +43,22 @@ let
     else
       swaymsg "workspace number $n"
     fi
+  '';
+
+  screenshot = pkgs.writeShellScript "sway-screenshot" ''
+    dir=${config.xdg.userDirs.pictures}/Screenshots
+    file=$dir/$(date +%Y-%m-%d_%H-%M-%S).png
+    mkdir -p "$dir"
+    case $1 in
+      area)
+        geometry=$(${lib.getExe pkgs.slurp} -b 1d202180 -c 458588ff -w 2) || exit
+        ${lib.getExe pkgs.grim} -g "$geometry" "$file"
+        ;;
+      screen)
+        output=$(swaymsg -t get_outputs | ${lib.getExe pkgs.jq} -r '.[] | select(.focused).name')
+        ${lib.getExe pkgs.grim} -o "$output" "$file"
+        ;;
+    esac && ${lib.getExe' pkgs.wl-clipboard "wl-copy"} --type image/png < "$file"
   '';
 in
 {
@@ -73,7 +89,7 @@ in
 
       colors = {
         background = bg0_h;
-        focused = client yellow bg0_h // { indicator = orange; };
+        focused = client blue fg0 // { indicator = bright_blue; };
         focusedInactive = client bg1 fg0;
         unfocused = client bg0 fg4;
         urgent = client red fg0;
@@ -120,6 +136,9 @@ in
         "XF86AudioRaiseVolume" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+ -l 1.0";
         "XF86MonBrightnessDown" = "exec brightnessctl s 1%-";
         "XF86MonBrightnessUp" = "exec brightnessctl s +1%";
+
+        "Print" = "exec ${screenshot} area";
+        "Shift+Print" = "exec ${screenshot} screen";
       };
 
       # bindswitches."lid:on".action = lock;

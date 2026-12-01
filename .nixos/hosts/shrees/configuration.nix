@@ -138,9 +138,12 @@
       pkgs.clang
       pkgs.gcc
       pkgs.git
+      pkgs.grim
       pkgs.helix
       pkgs.rustup
+      pkgs.slurp
       pkgs.tmux
+      pkgs.wl-clipboard
     ];
   };
 
