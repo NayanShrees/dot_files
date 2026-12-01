@@ -43,8 +43,11 @@ in
       modes = { };
       gaps.inner = 10;
       window.titlebar = true;
-      floating.titlebar = false;
-      output."eDP-1".scale = "1.5";
+      floating.titlebar = true;
+      output = {
+        "*".bg = "${../../wallpapers/1661820092586992.jpg} fill";
+        "eDP-1".scale = "1.5";
+      };
 
       input = {
         "type:keyboard".xkb_layout = "gb";
@@ -81,7 +84,7 @@ in
         "${mod}+Ctrl+Shift+Left" = "exec ${workspace} prev move";
         "${mod}+Ctrl+Shift+Right" = "exec ${workspace} next move";
 
-        "XF86AudioMute" = "exec wpctl set-mute @DEFAULT_SINK@ toggle";
+        "XF86AudioMute" = "exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         "XF86AudioLowerVolume" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-";
         "XF86AudioRaiseVolume" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+ -l 1.0";
         "XF86MonBrightnessDown" = "exec brightnessctl s 1%-";

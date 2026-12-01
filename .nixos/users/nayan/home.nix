@@ -67,7 +67,7 @@
     ../../modules/programs/waybar.nix
     # ../../modules/programs/wofi.nix
     ../../modules/programs/xdg.nix
-    ../../modules/services/awww.nix
+    # ../../modules/services/awww.nix
     ../../modules/services/mako.nix
   ];
 

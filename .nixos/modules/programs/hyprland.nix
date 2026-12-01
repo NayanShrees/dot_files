@@ -90,7 +90,7 @@ in
         (bind "SUPER + CTRL + SHIFT + left" (dsp.moveToWorkspace "r-1"))
         (bind "SUPER + CTRL + SHIFT + right" (dsp.moveToWorkspace "r+1"))
 
-        (bind "XF86AudioMute" (dsp.exec "wpctl set-mute @DEFAULT_SINK@ toggle"))
+        (bind "XF86AudioMute" (dsp.exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
         (bind "XF86AudioLowerVolume" (dsp.exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
         (bind "XF86AudioRaiseVolume" (dsp.exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1.0"))
         (bind "XF86MonBrightnessDown" (dsp.exec "brightnessctl s 5%-"))

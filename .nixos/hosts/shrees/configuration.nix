@@ -6,9 +6,9 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./../../modules/services/ly.nix
-    ./../../modules/services/thermald.nix
-    ./../../modules/services/tlp.nix
+    ../../modules/services/ly.nix
+    ../../modules/services/thermald.nix
+    ../../modules/services/tlp.nix
   ];
 
   boot = {
@@ -23,11 +23,6 @@
     kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [ "quiet" ];
     initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "password-echo=no" ];
-  };
-
-  nix.gc = {
-    automatic = true;
-    options = "--delete-older-than 14d";
   };
 
   networking = {
@@ -64,11 +59,13 @@
       ];
     };
     pam.services.hyprlock = { };
+    rtkit.enable = true;
   };
 
   services = {
     pipewire.enable = true;
-
+    fwupd.enable = true;
+    hardware.bolt.enable = true;
     libinput.enable = true;
     pcscd.enable = true;
     resolved.enable = true;
@@ -80,7 +77,7 @@
       };
     };
     udev.packages = [ pkgs.trezor-udev-rules ];
-
+    udisks2.enable = true;
     xserver.xkb = {
       layout = "gb";
       variant = "";
@@ -129,14 +126,17 @@
     ];
   };
 
-  environment.systemPackages = [
-    pkgs.clang
-    pkgs.gcc
-    pkgs.git
-    pkgs.helix
-    pkgs.rustup
-    pkgs.tmux
-  ];
+  environment = {
+    sessionVariables.NIXOS_OZONE_WL = "1";
+    systemPackages = [
+      pkgs.clang
+      pkgs.gcc
+      pkgs.git
+      pkgs.helix
+      pkgs.rustup
+      pkgs.tmux
+    ];
+  };
 
   fonts = {
     fontconfig = {
@@ -152,7 +152,10 @@
     ];
   };
 
-  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+  hardware = {
+    bluetooth.enable = true;
+    graphics.extraPackages = [ pkgs.intel-media-driver ];
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -168,6 +171,10 @@
       "flakes"
     ];
     optimise.automatic = true;
+    gc = {
+      automatic = true;
+      options = "--delete-older-than 14d";
+    };
   };
 
   nixpkgs.config.allowUnfree = true;
