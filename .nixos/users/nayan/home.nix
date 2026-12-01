@@ -20,6 +20,7 @@
     pkgs.devenv
     pkgs.evince
     # pkgs.fastfetch
+    pkgs.fd
     # pkgs.feh
     pkgs.firefox
     # pkgs.gnome-tweaks
@@ -54,6 +55,7 @@
     ../../modules/programs/fastfetch.nix
     ../../modules/programs/fish.nix
     ../../modules/programs/fuzzel.nix
+    ../../modules/programs/fzf.nix
     ../../modules/programs/git.nix
     ../../modules/programs/gnome.nix
     ../../modules/programs/helix.nix

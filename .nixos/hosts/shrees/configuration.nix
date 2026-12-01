@@ -20,8 +20,14 @@
       };
       efi.canTouchEfiVariables = true;
     };
+    consoleLogLevel = 3;
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelParams = [ "quiet" ];
+    kernelParams = [
+      "quiet"
+      "loglevel=3"
+      "udev.log_level=3"
+      "rd.udev.log_level=3"
+    ];
     initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "password-echo=no" ];
   };
 

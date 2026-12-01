@@ -7,6 +7,22 @@
 let
   mod = "Mod4";
 
+  bg0_h = "#1d2021";
+  bg0 = "#282828";
+  bg1 = "#3c3836";
+  fg0 = "#fbf1c7";
+  fg4 = "#a89984";
+  red = "#cc241d";
+  yellow = "#d79921";
+  orange = "#fe8019";
+
+  client = background: text: {
+    border = background;
+    childBorder = background;
+    indicator = background;
+    inherit background text;
+  };
+
   lock = "exec ${lib.getExe' pkgs.procps "pidof"} hyprlock || ${lib.getExe config.programs.hyprlock.package}";
 
   lockBeforeSleep = pkgs.writeShellScript "sway-lock-before-sleep" ''
@@ -45,8 +61,23 @@ in
       window.titlebar = true;
       floating.titlebar = true;
       output = {
-        "*".bg = "${../../wallpapers/1661820092586992.jpg} fill";
+        "*".bg = "${../../wallpapers/1661820003935917.jpg} fill";
         "eDP-1".scale = "1.5";
+      };
+
+      fonts = {
+        names = [ "Comic Code Ligatures" ];
+        style = "Bold";
+        size = 9.0;
+      };
+
+      colors = {
+        background = bg0_h;
+        focused = client yellow bg0_h // { indicator = orange; };
+        focusedInactive = client bg1 fg0;
+        unfocused = client bg0 fg4;
+        urgent = client red fg0;
+        placeholder = client bg0_h fg0;
       };
 
       input = {
@@ -93,6 +124,11 @@ in
 
       # bindswitches."lid:on".action = lock;
     };
+
+    extraConfig = ''
+      titlebar_padding 8 4
+      title_align center
+    '';
   };
 
   services.swayidle = {

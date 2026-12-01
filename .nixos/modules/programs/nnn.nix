@@ -16,9 +16,19 @@
     bookmarks = {
       p = "${config.home.homeDirectory}/Projects";
     };
+    extraPackages = [
+      pkgs.fd
+      pkgs.fzf
+    ];
     plugins = {
       src = "${pkgs.nnn}/share/plugins";
-      mappings.p = "preview-tui";
+      mappings = {
+        e = "!hx .*";
+        h = "!hx \"nnn\"*";
+        f = "fzcd";
+        o = "fzopen";
+        p = "preview-tui";
+      };
     };
   };
 }
