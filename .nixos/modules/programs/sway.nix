@@ -100,6 +100,8 @@ in
         "type:touchpad" = {
           tap = "enabled";
           natural_scroll = "enabled";
+          accel_profile = "flat";
+          pointer_accel = "0";
         };
       };
 

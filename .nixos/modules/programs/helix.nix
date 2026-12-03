@@ -56,6 +56,14 @@
 
     languages = {
       language-server = {
+        haskell-language-server = {
+          command = "haskell-language-server-wrapper";
+          args = [ "--lsp" ];
+          config.haskell = {
+            formattingProvider = "fourmolu";
+            cabalFormattingProvider = "cabal-gild";
+          };
+        };
         harper-ls = {
           command = "harper-ls";
           args = [ "--stdio" ];
@@ -88,6 +96,24 @@
           formatter = {
             command = "clang-format";
           };
+          auto-format = true;
+        }
+
+        {
+          name = "cabal";
+          language-servers = [
+            "haskell-language-server"
+            "harper-ls"
+          ];
+          auto-format = true;
+        }
+
+        {
+          name = "haskell";
+          language-servers = [
+            "haskell-language-server"
+            "harper-ls"
+          ];
           auto-format = true;
         }
 
