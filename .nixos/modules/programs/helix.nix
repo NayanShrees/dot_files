@@ -62,8 +62,15 @@
           config.haskell = {
             formattingProvider = "fourmolu";
             cabalFormattingProvider = "cabal-gild";
+            plugin = {
+              ghcide-completions.config = {
+                autoExtendOn = true;
+                snippetsOn = true;
+              };
+            };
           };
         };
+
         harper-ls = {
           command = "harper-ls";
           args = [ "--stdio" ];
@@ -72,6 +79,16 @@
               dialect = "British";
             };
           };
+        };
+
+        ruff = {
+          command = "ruff";
+          args = [ "server" ];
+        };
+
+        ty = {
+          command = "ty";
+          args = [ "server" ];
         };
       };
       language = [
@@ -102,9 +119,24 @@
         {
           name = "cabal";
           language-servers = [
-            "haskell-language-server"
+            {
+              name = "haskell-language-server";
+              except-features = [ "inlay-hints" ];
+            }
             "harper-ls"
           ];
+          auto-format = true;
+        }
+
+        {
+          name = "css";
+          formatter = {
+            command = "prettier";
+            args = [
+              "--parser"
+              "css"
+            ];
+          };
           auto-format = true;
         }
 
@@ -131,11 +163,44 @@
         }
 
         {
+          name = "python";
+          language-servers = [
+            "ty"
+            "ruff"
+            "harper-ls"
+          ];
+          formatter = {
+            command = "ruff";
+            args = [
+              "format"
+              "-"
+            ];
+          };
+          auto-format = true;
+        }
+
+        {
           name = "rust";
           language-servers = [
             "rust-analyzer"
             "harper-ls"
           ];
+          auto-format = true;
+        }
+
+        {
+          name = "toml";
+          language-servers = [
+            "taplo"
+            "harper-ls"
+          ];
+          formatter = {
+            command = "taplo";
+            args = [
+              "format"
+              "-"
+            ];
+          };
           auto-format = true;
         }
 

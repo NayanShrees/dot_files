@@ -38,6 +38,7 @@
     pkgs.openjdk
     pkgs.prettier
     pkgs.ripgrep
+    pkgs.taplo
     pkgs.tinymist
     pkgs.trezor-suite
     pkgs.typst

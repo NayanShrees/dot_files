@@ -96,7 +96,10 @@ in
       };
 
       input = {
-        "type:keyboard".xkb_layout = "gb";
+        "type:keyboard" = {
+          xkb_numlock = "enabled";
+          xkb_layout = "gb";
+        };
         "type:touchpad" = {
           tap = "enabled";
           natural_scroll = "enabled";
