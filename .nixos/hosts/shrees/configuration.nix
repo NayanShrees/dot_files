@@ -181,7 +181,12 @@
   hardware = {
     bluetooth = {
       enable = true;
-      powerOnBoot = false;
+      powerOnBoot = true;
+      settings = {
+        General = {
+          Privacy = "device";
+        };
+      };
     };
     graphics.extraPackages = [ pkgs.intel-media-driver ];
   };
