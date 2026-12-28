@@ -100,6 +100,10 @@ in
           xkb_numlock = "enabled";
           xkb_layout = "gb";
         };
+        "type:pointer" = {
+          accel_profile = "flat";
+          pointer_accel = "0";
+        };
         "type:touchpad" = {
           tap = "enabled";
           natural_scroll = "enabled";

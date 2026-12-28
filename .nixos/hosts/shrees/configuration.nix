@@ -6,6 +6,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/services/logiops.nix
     ../../modules/services/ly.nix
     ../../modules/services/thermald.nix
     ../../modules/services/tlp.nix
