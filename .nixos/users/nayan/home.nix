@@ -7,30 +7,23 @@
   home.username = "nayan";
   home.homeDirectory = "/home/nayan";
 
-  # home.sessionVariables = {
-  # XDG_DATA_HOME = "${config.home.homeDirectory}/.local/share";
-  # };
-
   home.packages = [
     pkgs.brightnessctl
     pkgs.clang-tools
     pkgs.cmake
     pkgs.cmake-language-server
-    # pkgs.dconf2nix
     pkgs.devenv
     pkgs.evince
     # pkgs.fastfetch
     pkgs.fd
     # pkgs.feh
     pkgs.firefox
-    # pkgs.gnome-tweaks
     pkgs.gnumake
     pkgs.harper
     pkgs.imv
     pkgs.keepassxc
     pkgs.lld
     pkgs.lldb
-    # pkgs.nautilus
     pkgs.ninja
     pkgs.nixd
     pkgs.nixfmt
@@ -58,7 +51,6 @@
     ../../modules/programs/fuzzel.nix
     ../../modules/programs/fzf.nix
     ../../modules/programs/git.nix
-    ../../modules/programs/gnome.nix
     ../../modules/programs/helix.nix
     # ../../modules/programs/hyprland.nix
     ../../modules/programs/hyprlock.nix
