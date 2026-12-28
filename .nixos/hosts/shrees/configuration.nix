@@ -110,11 +110,6 @@
   };
 
   programs = {
-    # hyprland = {
-    #   enable = true;
-    #   xwayland.enable = false;
-    #   withUWSM = false;
-    # };
     sway = {
       enable = true;
       xwayland.enable = false;

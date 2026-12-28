@@ -52,7 +52,6 @@
     ../../modules/programs/fzf.nix
     ../../modules/programs/git.nix
     ../../modules/programs/helix.nix
-    # ../../modules/programs/hyprland.nix
     ../../modules/programs/hyprlock.nix
     # ../../modules/programs/jujutsu.nix
     ../../modules/programs/mpv.nix
@@ -61,9 +60,7 @@
     ../../modules/programs/sway.nix
     ../../modules/programs/tmux.nix
     ../../modules/programs/waybar.nix
-    # ../../modules/programs/wofi.nix
     ../../modules/programs/xdg.nix
-    # ../../modules/services/awww.nix
     ../../modules/services/mako.nix
   ];
 

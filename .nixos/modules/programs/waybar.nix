@@ -11,7 +11,6 @@
         height = 30;
 
         modules-left = [
-          # "hyprland/workspaces"
           "sway/workspaces"
         ];
         modules-center = [ "clock" ];
@@ -26,9 +25,6 @@
           "battery"
         ];
 
-        # "hyprland/workspaces" = {
-        #   format = "{icon}";
-        # };
         "sway/workspaces" = {
           format = "{icon}";
         };
@@ -41,7 +37,6 @@
           calendar = {
             mode = "year";
             mode-mon-col = 3;
-            # weeks-pos = "left";
             on-scroll = 1;
             format = {
               months = "<span color='#ffead3'><b>{}</b></span>";
@@ -58,13 +53,6 @@
           };
         };
 
-        # "hyprland/window" = {
-        #   format = "{class}";
-        #   rewrite = {
-        #     "firefox" = " Firefox";
-        #     "Alacritty" = " Terminal";
-        #   };
-        # };
         "sway/window" = {
           format = "{app_id}";
           rewrite = {
