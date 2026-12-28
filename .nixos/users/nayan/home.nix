@@ -65,6 +65,7 @@
     # ../../modules/programs/jujutsu.nix
     ../../modules/programs/mpv.nix
     ../../modules/programs/nnn.nix
+    ../../modules/programs/ssh.nix
     ../../modules/programs/sway.nix
     ../../modules/programs/tmux.nix
     ../../modules/programs/waybar.nix

@@ -5,6 +5,7 @@
     enable = true;
     defaultEditor = true;
     settings = {
+      theme = "gruvbox";
       editor = {
         line-number = "relative";
         mouse = false;
